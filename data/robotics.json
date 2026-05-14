@@ -1,0 +1,41 @@
+{
+  "title": "Autonomous Motion Lab",
+  "lessons": [
+    {
+      "id": "rob_1",
+      "level": "Beginner",
+      "chapter": "3.1",
+      "title": "IoT General Purpose IO Pins",
+      "externalUrl": "https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/",
+      "objective": "Acquire sensor telemetry flux streams by setting 'sensor_val = pin12.read()'.",
+      "theoryMarkdown": "### 1. Mechanical Interfaces: GPIO\nRobots sense the physical environment by reading electronic voltages from **GPIO pins** (General Purpose Input Output). Digital signals read absolute ON/OFF, while Analog reads variable sensor voltages.",
+      "starterCode": "class SimulatedGPIO:\n    def read(self): return 42.75\n\npin12 = SimulatedGPIO()\n\nsensor_val = 0.0\n\nprint(\"Reading voltage metrics from interface channel 12...\")\nprint(\"Captured telemetry value:\", sensor_val)\n",
+      "validationPattern": "sensor_val=pin12.read()",
+      "successMessage": "✅ TELEMETRY ENGAGED: Hardware driver successfully returned 42.75."
+    },
+    {
+      "id": "rob_2",
+      "level": "Intermediate",
+      "chapter": "3.2",
+      "title": "PID Motor Velocity Controls",
+      "externalUrl": "https://www.arduino.cc/reference/en/libraries/pid/",
+      "objective": "Stabilize mechanical oscillation by configuring the derivative gain coefficient 'Kd = 0.5' inside the control loop.",
+      "theoryMarkdown": "### 1. Control Theory: The PID Loop\nTo move a robot to a target distance smoothly, we cannot just run the motor at 100% (it will overshoot). We utilize **Proportional-Integral-Derivative (PID)** control algorithms.\n\n*   **Kp (Proportional):** Applies force based on distance from target.\n*   **Ki (Integral):** Compensates for friction and steady-state errors over time.\n*   **Kd (Derivative):** Acts as a 'damper' to stop oscillations as the robot arrives.",
+      "starterCode": "# Proportional-Integral-Derivative (PID) Motor Controller\n# Configure derivative damping coefficient Kd = 0.5 to prevent hardware shaking.\n\nKp = 1.2\nKi = 0.05\nKd = 0.0\n\nprint(\"Syncing PID vectors to industrial servo controllers...\")\nprint(f\"PID Gated Coefficients Loaded: P:{Kp} I:{Ki} D:{Kd}\")\n",
+      "validationPattern": "Kd=0.5",
+      "successMessage": "✅ MOTOR DAMPING CONVERGED: Servo oscillations successfully suppressed."
+    },
+    {
+      "id": "rob_3",
+      "level": "Advanced",
+      "chapter": "3.3",
+      "title": "LiDAR Scanning & SLAM Mapping",
+      "externalUrl": "https://navigation.ros.org/tutorials/docs/navigation2_with_slam.html",
+      "objective": "Initialize active SLAM grid mapping boundaries to exactly 'map_resolution = 0.05' meters per pixel.",
+      "theoryMarkdown": "### 1. Self-Driving: Simultaneous Localization and Mapping\nHow does a robot navigate an unknown room? It uses **SLAM**. By continuously shooting thousands of laser beams via **LiDAR**, it calculates its own location and maps the physical obstacles simultaneously.\n\n### 2. Occupancy Grids\nThe robot breaks the world into grid cells. Setting `map_resolution` determines cell sizes (e.g. `0.05` means each grid pixel represents exactly 5cm of physical space).",
+      "starterCode": "# LiDAR PointCloud Processing Handler\n# Specify optimal SLAM map resolution grid scale (5cm per pixel -> 0.05m).\n\nmap_resolution = 1.0\n\nprint(\"Spawning Occupancy Grid SLAM Vector maps...\")\nprint(\"Mapping Space Grid Resolution:\", map_resolution, \"meters\")\n",
+      "validationPattern": "map_resolution=0.05",
+      "successMessage": "✅ SLAM BOUNDARY BUILT: LiDAR point cloud mapped to high-fidelity 5cm grids."
+    }
+  ]
+}

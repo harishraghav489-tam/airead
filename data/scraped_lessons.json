@@ -1,0 +1,151 @@
+{
+  "courses": {
+    "ai": {
+      "title": "AI Cognitive Track",
+      "lessons": [
+        {
+          "id": "ai_1",
+          "level": "Beginner",
+          "chapter": "1.1",
+          "title": "Foundational NLP & Tokenizers",
+          "externalUrl": "https://huggingface.co/learn/nlp-course/chapter1/1",
+          "objective": "Configure active vocabulary dimensions to exactly 32000 to test word-piece tokenizing handlers.",
+          "theoryMarkdown": "### 1. The Beginning: Natural Language Processing\nBefore models can 'read', text must be converted into numbers. This process is called **Tokenization**. Early methods split text by space, but modern AI uses **Subword Tokenizers** like Byte-Pair Encoding (BPE) or WordPiece.\n\n### 2. Vocabulary Size and Embeddings\nThe model stores all unique tokens in its **Vocabulary Matrix**. Setting this matrix correctly ensures the model has a high linguistic bandwidth without running out of RAM.\n\n🎯 **Target Configuration:** Define a token limit of **32000** vectors (the exact default vocabulary size used in LLAMA-2 models).",
+          "starterCode": "# NLP WordPiece Tokenizer Configuration\n# Define structural vocab size to process tensor matrices.\n\nvocab_size = 0\n\nprint(\"Initializing Subword BPE Lexicon Matrix...\")\nprint(\"Vocab Capacity Allocated:\", vocab_size)\n",
+          "validationPattern": "vocab_size=32000",
+          "successMessage": "✅ TOKENIZER COMMITTED: 32,000 word-piece vector nodes mapped."
+        },
+        {
+          "id": "ai_2",
+          "level": "Intermediate",
+          "chapter": "1.2",
+          "title": "LLM Architectures & Self-Attention",
+          "externalUrl": "https://huggingface.co/learn/nlp-course/chapter1/4",
+          "objective": "Define layers config with 'attention': 12 and 'heads': 8 to instantiate the baseline Transformer.",
+          "theoryMarkdown": "### 1. The Transformer Architecture (HuggingFace Docs)\nTransformers discard recurrent loops completely in favor of parallel **Self-Attention (Attention is All You Need)**. This calculates word dependencies globally at the same time.\n\n### 2. Deep Dive Math\n$$Attention(Q, K, V) = softmax(QK^T / \\sqrt{d_k})V$$\n\n💡 Each Attention Block stores separate heads for tracking syntactic and grammatical traits concurrently.",
+          "starterCode": "# Foundational self-attention language processor.\n\n# 1. Define layers config mapping {\"attention\": 12, \"heads\": 8}\nlayers = {\"attention\": 0, \"heads\": 0}\n\nprint(\"Syncing architecture schemas to Tensor Core...\")\nprint(\"Active Layer Map Sequence Loaded:\", layers)\n",
+          "validationPattern": "layers={\"attention\":12,\"heads\":8}",
+          "successMessage": "✅ MATRIX COMPILED: 12 blocks and 8 heads initialized successfully."
+        },
+        {
+          "id": "ai_rag",
+          "level": "Advanced",
+          "chapter": "1.3",
+          "title": "Advanced RAG & Vector Systems",
+          "externalUrl": "https://docs.llamaindex.ai/en/stable/",
+          "objective": "Calibrate the vector database retrieval gate cosine similarity boundary by initializing 'threshold = 0.85'.",
+          "theoryMarkdown": "### 1. Production RAG Workflows (LlamaIndex Docs)\nRetrieval-Augmented Generation (RAG) integrates static models with dynamic vector datasets. Enterprise-level production requires advanced optimizations across the ingestion pipeline lifecycle:\n\n*   **Pre-Retrieval: Sentence Windowing:** Instead of feeding the model massive 512-token chunks, the system finds single relevant sentences and extends surrounding context buffers before sending to the LLM.\n*   **Retrieval: Hybrid Searching:** Combines sparse keyword search (BM25) with dense vector similarity search. This ensures exact names/SKUs and conceptual synonyms are both fetched.\n*   **Post-Retrieval: Cross-Encoder Re-ranking:** Uses a specialized transformer model to sort retrieved chunks by actual relevance scores, cutting down noisy, expensive prompts.\n\n### 2. Establishing Similarity Bound Thresholds\nWhen querying a vector index (like Pinecone), we specify a **Cosine Similarity Boundary**. Setting the threshold too low causes the model to pull in irrelevant documents (causing hallucinations). A threshold of **0.85** is considered an industry best-practice for balanced information extraction.",
+          "starterCode": "# Vector Database Retrieval Gate\n# Configure precision metrics to filter semantic chunks.\n\ndef fetch_context_chunks(query):\n    # TODO: Initialize optimal cosine boundary metric\n    threshold = 0.0\n    return f\"Scanning knowledge pool above similarity threshold {threshold}...\"\n\nprint(fetch_context_chunks(\"Retrieve system protocols\"))\n",
+          "validationPattern": "threshold=0.85",
+          "successMessage": "✅ DATA RETRIEVER ENGAGED: Cosine similarity filters configured. Semantic database bound. (+100 XP Earned)"
+        },
+        {
+          "id": "ai_3",
+          "level": "Advanced",
+          "chapter": "1.4",
+          "title": "Cognitive Agents & Tool Access",
+          "externalUrl": "https://python.langchain.com/docs/concepts/agents/",
+          "objective": "Establish prompt routing conditionals by assigning 'search' or 'generate' based on user criteria.",
+          "theoryMarkdown": "### 1. Autonomous Reasoning Loops\nAdvanced AI doesn't just write text; it acts! The **ReAct framework** lets the AI interact with real environments via external Tool calls (APIs, SQL clients, Calculators).\n\n### 2. Logic Vector Splits\nTo avoid executing API bills for easy queries, the agent evaluates if 'search' is strictly needed or if it can 'generate' local context directly.",
+          "starterCode": "query = \"info\"\n\n# 1. Write conditional agent routing in a single line\nagent_action = \"\"\n\nprint(\"Selected execution routing path:\", agent_action)\n",
+          "validationPattern": "agent_action=\"search\"ifquery==\"info\"else\"generate\"",
+          "successMessage": "✅ ROUTER VALIDATED: External search gate correctly assigned."
+        },
+        {
+          "id": "ai_4",
+          "level": "Expert",
+          "chapter": "1.5",
+          "title": "Model Quantization & RLHF",
+          "externalUrl": "https://huggingface.co/docs/optimum/concept_guides/quantization",
+          "objective": "Reduce floating point precision memory footprint by setting 'precision = \"int8\"' inside the quantizer.",
+          "theoryMarkdown": "### 1. Post-Training Quantization (PTQ)\nGiant models (like 70B params) require hundreds of GBs of VRAM. Quantization compresses weights from **FP16** (16-bit floats) down to **INT8** or **INT4** with less than 1% accuracy drop!\n\n### 2. Reinforcement Learning from Human Feedback (RLHF)\nOnce compressed, the model is aligned using **PPO (Proximal Policy Optimization)** or **DPO (Direct Preference Optimization)** to prevent toxicity and guarantee helpfulness.",
+          "starterCode": "# Post-Training Quantization Optimizer\n# Reduce weight vectors from FP16 to compressed INT8 formats.\n\nprecision = \"fp16\"\n\nprint(\"Initiating bitwise weight quantization step...\")\nprint(\"Target Compute Precision Bound:\", precision)\n",
+          "validationPattern": "precision=\"int8\"",
+          "successMessage": "✅ COMPRESSION COMPLETE: Model size reduced by 50% with INT8 quantization bounds."
+        }
+      ]
+    },
+    "ml": {
+      "title": "Deep Learning Systems",
+      "lessons": [
+        {
+          "id": "ml_1",
+          "level": "Beginner",
+          "chapter": "2.1",
+          "title": "NumPy Multi-Dimensional Matrix",
+          "externalUrl": "https://numpy.org/doc/stable/user/quickstart.html",
+          "objective": "Initialize a 2x2 matrix grid containing [[10,20],[30,40]] to test tensor initialization routines.",
+          "theoryMarkdown": "### 1. Machine Learning Foundations\nDeep learning models are simply massive grids of numbers being multiplied. We use **NumPy** to instantiate these grids (Tensors) in fast C backend architectures.\n\n### 2. The Dimension Ladder\n*   **0D Scalar:** A single scale index.\n*   **1D Vector:** A flat array list.\n*   **2D Matrix:** Columns and rows forming datasets.",
+          "starterCode": "import numpy as np\n\ndataset = np.array([[0, 0], [0, 0]])\n\nprint(\"Vector initialized successfully.\")\nprint(\"Tensor Dimension Shape:\", dataset.shape)\n",
+          "validationPattern": "dataset=np.array([[10,20],[30,40]])",
+          "successMessage": "✅ TENSOR SHAPE VERIFIED: (2,2) Matrix active."
+        },
+        {
+          "id": "ml_2",
+          "level": "Intermediate",
+          "chapter": "2.2",
+          "title": "Backpropagation & Gradients",
+          "externalUrl": "https://www.3blue1brown.com/lessons/backpropagation-calculus",
+          "objective": "Calculate optimal learning rate tuning bounds by assigning 'learning_rate = 0.001' to the optimizer gradient steps.",
+          "theoryMarkdown": "### 1. How Machines Learn: Backpropagation\nTo minimize prediction errors, the model calculates the **Loss Gradient** with respect to each weight using the Chain Rule. The optimizer then steps weights backwards to minimize loss.\n\n### 2. The Learning Rate Parameter (alpha)\nSetting `learning_rate` too high causes the model to diverge (overshoot). Setting it too low makes training take weeks. A standard, optimal starting baseline is **0.001**.",
+          "starterCode": "# Stochastic Gradient Descent (SGD) Weight Step Optimizer\n# Set the learning rate scale vector to 0.001.\n\nlearning_rate = 0.1\n\nprint(\"Configuring adaptive learning step parameter...\")\nprint(\"Applied alpha learning coefficient:\", learning_rate)\n",
+          "validationPattern": "learning_rate=0.001",
+          "successMessage": "✅ GRADIENT VECTOR BOUNDED: Learning rate configured perfectly at 0.001."
+        },
+        {
+          "id": "ml_3",
+          "level": "Advanced",
+          "chapter": "2.3",
+          "title": "Recurrent Nets & LSTM Memory",
+          "externalUrl": "https://pytorch.org/docs/stable/generated/torch.nn.LSTM.html",
+          "objective": "Allocate optimal sequential cell loop memory width by specifying 'hidden_dim = 128'.",
+          "theoryMarkdown": "### 1. LSTMs: Beating Vanishing Gradients\nRNNs suffer from amnesia over long input text sequences. **Long Short-Term Memory (LSTM)** networks solve this by maintaining a separate internal **Cell State** line guarded by three distinct mathematical gates (Forget, Input, Output).",
+          "starterCode": "# LSTM Recurrent Memory Configuration\n\nhidden_dim = 0\n\nprint(\"Spawning cell sequence pipeline matrices...\")\nprint(\"Hidden dimensions state vector size:\", hidden_dim)\n",
+          "validationPattern": "hidden_dim=128",
+          "successMessage": "✅ CELL MEMORY STACKED: 128-dimensional gate capacity verified."
+        }
+      ]
+    },
+    "robotics": {
+      "title": "Autonomous Motion Lab",
+      "lessons": [
+        {
+          "id": "rob_1",
+          "level": "Beginner",
+          "chapter": "3.1",
+          "title": "IoT General Purpose IO Pins",
+          "externalUrl": "https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/",
+          "objective": "Acquire sensor telemetry flux streams by setting 'sensor_val = pin12.read()'.",
+          "theoryMarkdown": "### 1. Mechanical Interfaces: GPIO\nRobots sense the physical environment by reading electronic voltages from **GPIO pins** (General Purpose Input Output). Digital signals read absolute ON/OFF, while Analog reads variable sensor voltages.",
+          "starterCode": "class SimulatedGPIO:\n    def read(self): return 42.75\n\npin12 = SimulatedGPIO()\n\nsensor_val = 0.0\n\nprint(\"Reading voltage metrics from interface channel 12...\")\nprint(\"Captured telemetry value:\", sensor_val)\n",
+          "validationPattern": "sensor_val=pin12.read()",
+          "successMessage": "✅ TELEMETRY ENGAGED: Hardware driver successfully returned 42.75."
+        },
+        {
+          "id": "rob_2",
+          "level": "Intermediate",
+          "chapter": "3.2",
+          "title": "PID Motor Velocity Controls",
+          "externalUrl": "https://www.arduino.cc/reference/en/libraries/pid/",
+          "objective": "Stabilize mechanical oscillation by configuring the derivative gain coefficient 'Kd = 0.5' inside the control loop.",
+          "theoryMarkdown": "### 1. Control Theory: The PID Loop\nTo move a robot to a target distance smoothly, we cannot just run the motor at 100% (it will overshoot). We utilize **Proportional-Integral-Derivative (PID)** control algorithms.\n\n*   **Kp (Proportional):** Applies force based on distance from target.\n*   **Ki (Integral):** Compensates for friction and steady-state errors over time.\n*   **Kd (Derivative):** Acts as a 'damper' to stop oscillations as the robot arrives.",
+          "starterCode": "# Proportional-Integral-Derivative (PID) Motor Controller\n# Configure derivative damping coefficient Kd = 0.5 to prevent hardware shaking.\n\nKp = 1.2\nKi = 0.05\nKd = 0.0\n\nprint(\"Syncing PID vectors to industrial servo controllers...\")\nprint(f\"PID Gated Coefficients Loaded: P:{Kp} I:{Ki} D:{Kd}\")\n",
+          "validationPattern": "Kd=0.5",
+          "successMessage": "✅ MOTOR DAMPING CONVERGED: Servo oscillations successfully suppressed."
+        },
+        {
+          "id": "rob_3",
+          "level": "Advanced",
+          "chapter": "3.3",
+          "title": "LiDAR Scanning & SLAM Mapping",
+          "externalUrl": "https://navigation.ros.org/tutorials/docs/navigation2_with_slam.html",
+          "objective": "Initialize active SLAM grid mapping boundaries to exactly 'map_resolution = 0.05' meters per pixel.",
+          "theoryMarkdown": "### 1. Self-Driving: Simultaneous Localization and Mapping\nHow does a robot navigate an unknown room? It uses **SLAM**. By continuously shooting thousands of laser beams via **LiDAR**, it calculates its own location and maps the physical obstacles simultaneously.\n\n### 2. Occupancy Grids\nThe robot breaks the world into grid cells. Setting `map_resolution` determines cell sizes (e.g. `0.05` means each grid pixel represents exactly 5cm of physical space).",
+          "starterCode": "# LiDAR PointCloud Processing Handler\n# Specify optimal SLAM map resolution grid scale (5cm per pixel -> 0.05m).\n\nmap_resolution = 1.0\n\nprint(\"Spawning Occupancy Grid SLAM Vector maps...\")\nprint(\"Mapping Space Grid Resolution:\", map_resolution, \"meters\")\n",
+          "validationPattern": "map_resolution=0.05",
+          "successMessage": "✅ SLAM BOUNDARY BUILT: LiDAR point cloud mapped to high-fidelity 5cm grids."
+        }
+      ]
+    }
+  }
+}

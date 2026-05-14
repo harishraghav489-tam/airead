@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusAI | Next-Gen Standing Web OS</title>
+  
+  <!-- Premium Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@300;500;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Modern Framework CDNs -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js for Direct 3D Capabilities -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Monaco Editor CDN (GUVI / W3Schools Core Editor) -->
+  <link rel="stylesheet" data-name="vs/editor/editor.main" href="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs/editor/editor.main.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              blue: '#00f3ff',
+              purple: '#bc13fe',
+              neon: '#ff007f',
+              black: '#010204',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #010204;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(10, 15, 28, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+    }
+    .neon-border {
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.15);
+      border-color: rgba(0, 243, 255, 0.4);
+    }
+    .neon-text {
+      text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+    }
+    /* Technical Background Overlay */
+    .cyber-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f3ff;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col selection:bg-cyber-blue/20">
+
+  <!-- Dynamic Visual Overlay -->
+  <div class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
+    <div class="absolute inset-0 cyber-grid"></div>
+    <div class="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-cyber-blue/5 blur-[120px]"></div>
+    <div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-cyber-purple/5 blur-[120px]"></div>
+  </div>
+
+  <!-- 🚀 NAVIGATION HEADER -->
+  <header class="border-b border-white/5 bg-black/80 backdrop-blur-md px-6 py-4 flex justify-between items-center z-10 sticky top-0">
+    <div class="flex items-center space-x-3">
+      <div class="p-2 rounded-lg bg-gradient-to-br from-cyber-blue to-cyber-purple shadow-[0_0_12px_rgba(0,243,255,0.4)] animate-pulse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-black"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+      </div>
+      <span class="font-black text-sm uppercase tracking-[0.2em]">Nexus<span class="text-cyber-blue">AI</span> <span class="text-[10px] text-slate-500 tracking-widest font-mono ml-1">v1.0</span></span>
+    </div>
+    
+    <div class="flex items-center space-x-6">
+      <div class="flex items-center space-x-2">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+        </span>
+        <span class="text-[10px] font-bold tracking-widest uppercase text-green-400 font-mono">Stand-alone Live</span>
+      </div>
+      <div class="h-8 w-8 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center font-bold text-xs text-slate-400">OP</div>
+    </div>
+  </header>
+
+  <!-- 🖥️ SPLIT SCREEN INTERACTIVE WORKSPACE -->
+  <main class="flex-1 flex flex-col lg:flex-row h-[calc(100vh-65px)] overflow-hidden p-4 md:p-6 gap-6">
+    
+    <!-- ========================================== -->
+    <!-- LEFT PANE: 3D Autonomous Robot Simulator    -->
+    <!-- ========================================== -->
+    <section class="w-full lg:w-1/2 flex flex-col gap-4 h-full">
+      
+      <div class="glass-panel flex-1 relative overflow-hidden flex flex-col">
+        
+        <div class="p-4 border-b border-white/5 flex justify-between items-center z-10 bg-slate-950/80">
+          <div>
+            <span class="text-[9px] font-mono tracking-widest text-slate-500 uppercase font-bold">Hardware Visualizer</span>
+            <h2 class="text-sm font-bold tracking-wide flex items-center text-white uppercase">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyber-blue mr-2"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
+              3D Kinematics Lab
+            </h2>
+          </div>
+          <div class="flex space-x-2">
+            <button id="btn-scan" class="px-3 py-1 rounded text-[10px] font-bold bg-cyber-blue/10 border border-cyber-blue text-cyber-blue transition-all hover:bg-cyber-blue hover:text-black">LASER SCANNER: ON</button>
+          </div>
+        </div>
+
+        <!-- Live 3D Container -->
+        <div id="canvas3d" class="flex-1 relative w-full h-full cursor-pointer"></div>
+        
+        <!-- Telemetry Stats Widget -->
+        <div class="absolute bottom-4 left-4 z-10 glass-panel bg-slate-950/90 p-3 font-mono text-[10px] space-y-1 shadow-2xl border border-white/10 min-w-[150px]">
+          <div class="flex justify-between"><span class="text-slate-500">POS X:</span><span id="tel-x" class="text-cyber-blue font-bold">0.00</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">POS Z:</span><span id="tel-z" class="text-cyber-blue font-bold">0.00</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">ROT Y:</span><span id="tel-rot" class="text-cyber-purple font-bold">0°</span></div>
+        </div>
+
+        <!-- Driver Controls -->
+        <div class="absolute bottom-4 right-4 z-10 flex flex-col items-center scale-90">
+          <button id="ctrl-up" class="w-10 h-10 rounded-lg bg-slate-900/80 border border-white/20 flex items-center justify-center text-white hover:bg-cyber-blue hover:text-black active:scale-90 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+          <div class="flex gap-8 mt-1">
+            <button id="ctrl-left" class="w-10 h-10 rounded-lg bg-slate-900/80 border border-white/20 flex items-center justify-center text-white hover:bg-cyber-purple hover:text-black active:scale-90 transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button id="ctrl-right" class="w-10 h-10 rounded-lg bg-slate-900/80 border border-white/20 flex items-center justify-center text-white hover:bg-cyber-purple hover:text-black active:scale-90 transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <button id="ctrl-down" class="w-10 h-10 rounded-lg bg-slate-900/80 border border-white/20 flex items-center justify-center text-white hover:bg-cyber-blue hover:text-black active:scale-90 transition-all mt-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- RIGHT PANE: W3Schools Style Code Sandbox  -->
+    <!-- ========================================== -->
+    <section class="w-full lg:w-1/2 flex flex-col gap-4 h-full min-h-[450px] lg:min-h-0">
+      
+      <!-- W3Schools Lesson Instructions -->
+      <div class="glass-panel p-5 bg-slate-950/30 shrink-0">
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-cyber-purple/10 border border-cyber-purple text-cyber-purple uppercase font-mono">Lesson Node 2.1</span>
+          <span class="text-slate-400 font-mono text-[10px] flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-500 fill-yellow-500 mr-1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            XP Multiplier: 2.0x
+          </span>
+        </div>
+        <h3 class="text-lg font-extrabold tracking-wide text-white">Deploy Neural Activation Vectors</h3>
+        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+          In this lab, we initialize Python vectors to represent model tensor flows. 
+          <br><strong>Objective:</strong> Edit the matrix declaration to exactly <code class="bg-black px-1 py-0.5 rounded border border-white/10 font-mono text-cyber-blue">[10, 20]</code> and <code class="bg-black px-1 py-0.5 rounded border border-white/10 font-mono text-cyber-blue">[30, 40]</code>, then click the Compile Button to solve the unit validation.
+        </p>
+      </div>
+
+      <!-- Monaco Interactive Editor Area -->
+      <div class="glass-panel flex-1 relative flex flex-col overflow-hidden border-cyber-blue/10">
+        <div class="h-9 border-b border-white/5 bg-black/60 flex items-center justify-between px-4 shrink-0 font-mono text-[9px]">
+          <span class="text-slate-400 uppercase font-bold flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5 text-cyber-blue"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            sandbox_runtime.py
+          </span>
+          <span class="text-green-500">AUTOSAVE ON</span>
+        </div>
+        
+        <!-- Container where Monaco IDE loads -->
+        <div id="editor-container" class="flex-1 w-full h-full"></div>
+      </div>
+
+      <!-- Validation Terminal Terminal Outputs -->
+      <div class="glass-panel h-36 bg-black flex flex-col overflow-hidden shrink-0">
+        <div class="h-9 bg-[#030508] border-b border-white/5 flex items-center justify-between px-4 shrink-0">
+          <span class="font-mono text-[9px] tracking-wider uppercase text-slate-500 flex items-center font-bold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5 text-cyber-purple"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            Compiler Stdout Log
+          </span>
+          <button id="btn-execute" class="px-4 py-1 bg-gradient-to-r from-cyber-blue to-cyan-500 text-black text-[10px] font-black rounded hover:shadow-[0_0_12px_rgba(0,243,255,0.4)] transition-all flex items-center font-mono">
+            COMPILE NODE
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="ml-1"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+        </div>
+        
+        <div id="terminal-logs" class="flex-1 p-3 overflow-y-auto font-mono text-[11px] space-y-1.5 text-slate-400 select-text">
+          <div class="text-slate-600 font-bold">> Matrix validation engine ready. Type script and compile.</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ======================================================= -->
+  <!-- 🛠️ WEB SCRIPT MODULES (Three.js + Monaco Orchestrators) -->
+  <!-- ======================================================= -->
+  
+  <!-- Monaco Editor Setup -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs/loader.min.js"></script>
+  <script>
+    let editor;
+    require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs' }});
+    
+    require(['vs/editor/editor.main'], function() {
+      editor = monaco.editor.create(document.getElementById('editor-container'), {
+        value: [
+          'import numpy as np',
+          '',
+          '# TASK: Assign matrix with [10, 20] and [30, 40]',
+          'matrix = np.array([[0, 0], [0, 0]])',
+          '',
+          'print("Verifying array layout...")',
+          'print("Computed Dimensions:", matrix.shape)'
+        ].join('\n'),
+        language: 'python',
+        theme: 'vs-dark',
+        automaticLayout: true,
+        fontSize: 13,
+        fontFamily: 'Fira Code, monospace',
+        minimap: { enabled: false },
+        scrollBeyondLastLine: false
+      });
+    });
+
+    // Mock Compilation & Unit Test Execution (W3Schools Style)
+    const terminal = document.getElementById('terminal-logs');
+    document.getElementById('btn-execute').addEventListener('click', function() {
+      const btn = this;
+      btn.innerText = "COMPILING...";
+      btn.style.opacity = "0.5";
+
+      const codeText = editor.getValue().replace(/\s+/g, '');
+      const hasRightVal = codeText.includes('np.array([[10,20],[30,40]])');
+
+      terminal.innerHTML += `<div class="text-slate-600">> Bootstrapping sandbox sandbox_env_3.10...</div>`;
+      terminal.scrollTop = terminal.scrollHeight;
+
+      setTimeout(() => {
+        btn.innerHTML = `COMPILE NODE <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" class="ml-1"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+        btn.style.opacity = "1";
+
+        if (hasRightVal) {
+          terminal.innerHTML += `
+            <div class="text-green-400 font-bold mt-1 border-l-2 border-green-500 pl-2 py-1 bg-green-950/20">
+              Verifying array layout...<br>
+              Computed Dimensions: (2, 2)<br>
+              ✅ UNIT TEST PASSED: Matrix convergence completed. (+100 XP EARNED)
+            </div>`;
+        } else {
+          terminal.innerHTML += `
+            <div class="text-red-400 font-bold mt-1 border-l-2 border-red-500 pl-2 py-1 bg-red-950/20">
+              ❌ COMPILER EXCEPTION: Unit assertions failed.<br>
+              Expected target [ [10, 20], [30, 40] ].<br>
+              Rectify vector positions and recompute.
+            </div>`;
+        }
+        terminal.scrollTop = terminal.scrollHeight;
+      }, 1000);
+    });
+  </script>
+
+  <!-- Three.js Physics Simulator Orchestration -->
+  <script>
+    const container = document.getElementById('canvas3d');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x010204);
+    scene.fog = new THREE.Fog(0x010204, 2, 15);
+
+    // Setup Camera & Renderer
+    const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+    camera.position.set(4, 3.5, 4.5);
+    camera.lookAt(0, 0.5, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.shadowMap.enabled = true;
+    container.appendChild(renderer.domElement);
+
+    // Add Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+    scene.add(ambientLight);
+
+    const pointLight = new THREE.PointLight(0x00f3ff, 1.5);
+    pointLight.position.set(5, 5, 5);
+    scene.add(pointLight);
+
+    const sideLight = new THREE.DirectionalLight(0xbc13fe, 0.8);
+    sideLight.position.set(-5, 5, -5);
+    scene.add(sideLight);
+
+    // Setup Cyber Grid Helper
+    const grid = new THREE.GridHelper(20, 20, 0x00f3ff, 0x1e293b);
+    grid.material.opacity = 0.2;
+    grid.material.transparent = true;
+    scene.add(grid);
+
+    // Build The Robot Rover Model Group
+    const robot = new THREE.Group();
+    scene.add(robot);
+
+    // Base Chassis
+    const bodyGeo = new THREE.BoxGeometry(1.2, 0.4, 1.6);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.3 });
+    const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+    bodyMesh.position.y = 0.4;
+    bodyMesh.castShadow = true;
+    robot.add(bodyMesh);
+
+    // Glowing Core Stripe
+    const coreGeo = new THREE.BoxGeometry(0.08, 0.05, 1.5);
+    const coreMat = new THREE.MeshBasicMaterial({ color: 0xbc13fe });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    coreMesh.position.set(0, 0.62, 0);
+    robot.add(coreMesh);
+
+    // Scanning Laser Cone
+    const laserGeo = new THREE.ConeGeometry(0.6, 2.5, 32, 1, true);
+    const laserMat = new THREE.MeshBasicMaterial({ 
+      color: 0x00f3ff, 
+      wireframe: true, 
+      transparent: true, 
+      opacity: 0.2, 
+      side: THREE.DoubleSide 
+    });
+    const laserMesh = new THREE.Mesh(laserGeo, laserMat);
+    laserMesh.position.set(0, 0.3, 1.4);
+    laserMesh.rotation.x = Math.PI / 2.2;
+    robot.add(laserMesh);
+
+    // Adding Cylindrical Wheels
+    const wheelGeo = new THREE.CylinderGeometry(0.25, 0.25, 0.15, 16);
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x0a0e17 });
+    
+    const wheelOffsets = [[-0.7, 0.2, 0.6], [0.7, 0.2, 0.6], [-0.7, 0.2, -0.6], [0.7, 0.2, -0.6]];
+    wheelOffsets.forEach(pos => {
+      const wheel = new THREE.Mesh(wheelGeo, wheelMat);
+      wheel.position.set(...pos);
+      wheel.rotation.z = Math.PI / 2;
+      robot.add(wheel);
+    });
+
+    // Simulation & Movement Loop Logic
+    let targetX = 0, targetZ = 0, targetRotY = 0;
+    let activeLaser = true;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      
+      // Smooth lerp physics interpolation
+      robot.position.x += (targetX - robot.position.x) * 0.1;
+      robot.position.z += (targetZ - robot.position.z) * 0.1;
+      robot.rotation.y += (targetRotY - robot.rotation.y) * 0.1;
+
+      // Animate laser cone pulse
+      if (activeLaser) {
+        laserMesh.visible = true;
+        laserMesh.material.opacity = 0.1 + Math.sin(Date.now() * 0.01) * 0.08;
+      } else {
+        laserMesh.visible = false;
+      }
+
+      // Small camera drift for premium dynamic feel
+      camera.position.x = 4 + Math.sin(Date.now() * 0.0005) * 0.3;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Handle Movement Overrides & State Displays
+    const telX = document.getElementById('tel-x');
+    const telZ = document.getElementById('tel-z');
+    const telRot = document.getElementById('tel-rot');
+
+    function updateTelemetry() {
+      telX.innerText = targetX.toFixed(2);
+      telZ.innerText = targetZ.toFixed(2);
+      telRot.innerText = Math.round(targetRotY * (180 / Math.PI)) + '°';
+    }
+
+    document.getElementById('ctrl-up').onclick = () => {
+      targetX -= Math.sin(targetRotY) * 0.8;
+      targetZ -= Math.cos(targetRotY) * 0.8;
+      updateTelemetry();
+    };
+    document.getElementById('ctrl-down').onclick = () => {
+      targetX += Math.sin(targetRotY) * 0.8;
+      targetZ += Math.cos(targetRotY) * 0.8;
+      updateTelemetry();
+    };
+    document.getElementById('ctrl-left').onclick = () => {
+      targetRotY += Math.PI / 4;
+      updateTelemetry();
+    };
+    document.getElementById('ctrl-right').onclick = () => {
+      targetRotY -= Math.PI / 4;
+      updateTelemetry();
+    };
+
+    // Toggle Laser Scan Sensor
+    const scanBtn = document.getElementById('btn-scan');
+    scanBtn.onclick = () => {
+      activeLaser = !activeLaser;
+      scanBtn.innerText = `LASER SCANNER: ${activeLaser ? 'ON' : 'OFF'}`;
+      if (activeLaser) {
+        scanBtn.className = "px-3 py-1 rounded text-[10px] font-bold bg-cyber-blue/10 border border-cyber-blue text-cyber-blue transition-all hover:bg-cyber-blue hover:text-black";
+      } else {
+        scanBtn.className = "px-3 py-1 rounded text-[10px] font-bold bg-red-500/10 border border-red-500 text-red-500 transition-all hover:bg-red-500 hover:text-white";
+      }
+    };
+
+    // Handle Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+  </script>
+
+</body>
+</html>

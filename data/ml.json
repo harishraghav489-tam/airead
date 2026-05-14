@@ -1,0 +1,41 @@
+{
+  "title": "Deep Learning Systems",
+  "lessons": [
+    {
+      "id": "ml_1",
+      "level": "Beginner",
+      "chapter": "2.1",
+      "title": "NumPy Multi-Dimensional Matrix",
+      "externalUrl": "https://numpy.org/doc/stable/user/quickstart.html",
+      "objective": "Initialize a 2x2 matrix grid containing [[10,20],[30,40]] to test tensor initialization routines.",
+      "theoryMarkdown": "### 1. Machine Learning Foundations\nDeep learning models are simply massive grids of numbers being multiplied. We use **NumPy** to instantiate these grids (Tensors) in fast C backend architectures.\n\n### 2. The Dimension Ladder\n*   **0D Scalar:** A single scale index.\n*   **1D Vector:** A flat array list.\n*   **2D Matrix:** Columns and rows forming datasets.",
+      "starterCode": "import numpy as np\n\ndataset = np.array([[0, 0], [0, 0]])\n\nprint(\"Vector initialized successfully.\")\nprint(\"Tensor Dimension Shape:\", dataset.shape)\n",
+      "validationPattern": "dataset=np.array([[10,20],[30,40]])",
+      "successMessage": "✅ TENSOR SHAPE VERIFIED: (2,2) Matrix active."
+    },
+    {
+      "id": "ml_2",
+      "level": "Intermediate",
+      "chapter": "2.2",
+      "title": "Backpropagation & Gradients",
+      "externalUrl": "https://www.3blue1brown.com/lessons/backpropagation-calculus",
+      "objective": "Calculate optimal learning rate tuning bounds by assigning 'learning_rate = 0.001' to the optimizer gradient steps.",
+      "theoryMarkdown": "### 1. How Machines Learn: Backpropagation\nTo minimize prediction errors, the model calculates the **Loss Gradient** with respect to each weight using the Chain Rule. The optimizer then steps weights backwards to minimize loss.\n\n### 2. The Learning Rate Parameter (alpha)\nSetting `learning_rate` too high causes the model to diverge (overshoot). Setting it too low makes training take weeks. A standard, optimal starting baseline is **0.001**.",
+      "starterCode": "# Stochastic Gradient Descent (SGD) Weight Step Optimizer\n# Set the learning rate scale vector to 0.001.\n\nlearning_rate = 0.1\n\nprint(\"Configuring adaptive learning step parameter...\")\nprint(\"Applied alpha learning coefficient:\", learning_rate)\n",
+      "validationPattern": "learning_rate=0.001",
+      "successMessage": "✅ GRADIENT VECTOR BOUNDED: Learning rate configured perfectly at 0.001."
+    },
+    {
+      "id": "ml_3",
+      "level": "Advanced",
+      "chapter": "2.3",
+      "title": "Recurrent Nets & LSTM Memory",
+      "externalUrl": "https://pytorch.org/docs/stable/generated/torch.nn.LSTM.html",
+      "objective": "Allocate optimal sequential cell loop memory width by specifying 'hidden_dim = 128'.",
+      "theoryMarkdown": "### 1. LSTMs: Beating Vanishing Gradients\nRNNs suffer from amnesia over long input text sequences. **Long Short-Term Memory (LSTM)** networks solve this by maintaining a separate internal **Cell State** line guarded by three distinct mathematical gates (Forget, Input, Output).",
+      "starterCode": "# LSTM Recurrent Memory Configuration\n\nhidden_dim = 0\n\nprint(\"Spawning cell sequence pipeline matrices...\")\nprint(\"Hidden dimensions state vector size:\", hidden_dim)\n",
+      "validationPattern": "hidden_dim=128",
+      "successMessage": "✅ CELL MEMORY STACKED: 128-dimensional gate capacity verified."
+    }
+  ]
+}
