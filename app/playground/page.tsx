@@ -5,6 +5,7 @@ import dynamic from "next/dynamic"
 import { AppShell } from "@/components/layouts/app-shell"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { cn } from "@/lib/utils"
 import { Play, RefreshCw, ChevronRight, Code, Terminal as TerminalIcon, Layers, Brain } from "lucide-react"
 
 // Dynamically import Monaco editor to handle hydration and client-side requirements.
