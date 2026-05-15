@@ -74,8 +74,8 @@ AI Mentor Response:
       );
     }
 
-    // Prioritizing 'gemini-2.0-flash-lite' at index 0 for instantaneous sub-second generation speeds
-    const modelList = ["gemini-2.0-flash-lite", "gemini-2.5-flash", "gemini-2.5-pro", "gemini-1.5-flash"];
+    // Prioritizing official Gemini models for reliability and maximum compatibility
+    const modelList = ["gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash", "gemini-1.5-pro"];
     let allErrors: any[] = [];
     let responseText = "";
 
