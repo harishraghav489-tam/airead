@@ -22,6 +22,7 @@
 .env.production.local
 **/.env
 **/.env.local
+/scripts/
 
 # Debug logs
 npm-debug.log*

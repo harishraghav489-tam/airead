@@ -72,7 +72,8 @@ export default function AIMentorPage() {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error || data.details || "Server responded with error state.")
+        const diagnosticStr = data.details ? `\nRaw Diagnostics: ${data.details}` : "";
+        throw new Error(`${data.error || "Server responded with error state."}${diagnosticStr}`)
       }
 
       const reply = data.reply || "No response payload detected."
