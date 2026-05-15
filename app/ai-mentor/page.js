@@ -3,8 +3,7 @@
 import React, { useState, useEffect, useRef } from "react"
 import { AppShell } from "@/components/layouts/app-shell"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Terminal, Send, Loader2, AlertTriangle, Key, Bot, User, RefreshCw } from "lucide-react"
+import { Terminal, Send, Loader2, AlertTriangle, Bot, User } from "lucide-react"
 
 const SUGGESTION_CHIPS = [
   "What is a transformer model?",
@@ -17,46 +16,17 @@ const SUGGESTION_CHIPS = [
   "How do LLMs work?"
 ]
 
-const SYSTEM_PROMPT = `You are NeuroBot, an expert AI assistant with deep, comprehensive knowledge in AI, ML, and Robotics.
-
-GUIDELINES:
-- Give clear, accurate, technical answers. Use analogies to simplify complex topics.
-- Format responses with markdown: use **bold** for key terms, bullet lists, and numbered steps.
-- For code examples, wrap them in triple backticks \`\`\`.
-- Politely redirect non-technical questions to AI, ML, or Robotics topics.
-- Keep answers concise and educational.`;
-
 export default function AIMentorPage() {
   const [input, setInput] = useState("")
   const [messages, setMessages] = useState([])
   const [isLoading, setIsLoading] = useState(false)
-  const [apiKey, setApiKey] = useState("")
-  const [showKeyInput, setShowKeyInput] = useState(false)
+  const [status, setStatus] = useState("online")
   const chatEndRef = useRef(null)
-
-  // Check for local storage / process env on mount
-  useEffect(() => {
-    const storedKey = localStorage.getItem("NEURO_API_KEY")
-    if (storedKey) {
-      setApiKey(storedKey)
-    } else {
-      // Try to read from Next public environment variable safely
-      const envKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || ""
-      if (envKey) setApiKey(envKey)
-    }
-  }, [])
 
   // Auto scroll to bottom on message updates
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [messages, isLoading])
-
-  const saveApiKey = (key) => {
-    const sanitized = key.trim()
-    setApiKey(sanitized)
-    localStorage.setItem("NEURO_API_KEY", sanitized)
-    setShowKeyInput(false)
-  }
 
   const handleRunChip = (text) => {
     setInput(text)
@@ -82,56 +52,43 @@ export default function AIMentorPage() {
     const query = overrideText || input
     if (!query.trim() || isLoading) return
 
-    if (!apiKey) {
-      setShowKeyInput(true)
-      alert("⚠️ Direct connection requires an active API key. Please provide one below.")
-      return
-    }
-
-    // Add user message
+    // Add user message to standard state history
     const updatedHistory = [...messages, { role: "user", content: query }]
     setMessages(updatedHistory)
     setInput("")
     setIsLoading(true)
+    setStatus("processing")
 
     try {
-      // Format payload for direct Gemini API call (v1beta/models/gemini-2.0-flash)
-      const contents = updatedHistory.map(msg => ({
-        role: msg.role === "user" ? "user" : "model",
-        parts: [{ text: msg.content }]
-      }))
-
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
+      // SECURE BACKEND HANDLER: Directs requests via Next.js proxy route
+      const response = await fetch("/api/mentor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: contents,
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 2048,
-          }
+          messages: updatedHistory
         })
       })
 
       const data = await response.json()
 
-      if (data.error) {
-        throw new Error(data.error.message || "External generative API returned rejection.")
+      if (!response.ok) {
+        throw new Error(data.error || data.details || "Server responded with error state.")
       }
 
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response was received from the cognitive matrix."
+      const reply = data.reply || "No response payload detected."
       setMessages(prev => [...prev, { role: "bot", content: reply }])
+      setStatus("online")
 
     } catch (err) {
-      console.error("Cognitive failure:", err)
+      console.error("Backend Interface failure:", err)
       setMessages(prev => [
         ...prev, 
         { 
           role: "bot", 
-          content: `❌ **COGNITIVE INTERFACE CRASH**\n\nDetails: ${err.message}\n\n*Troubleshooting: Double-check if the API key you entered is valid and not blocked by Google's automated scanners.*` 
+          content: `❌ **SECURE BACKEND FAILURE**\n\nDetails: ${err.message}\n\n*Troubleshooting: Ensure GEMINI_API_KEY is configured inside Vercel's environment variables and a new deployment was initiated.*` 
         }
       ])
+      setStatus("error")
     } finally {
       setIsLoading(false)
     }
@@ -144,7 +101,7 @@ export default function AIMentorPage() {
         {/* Compact Sleek Ribbon Header */}
         <header className="flex items-center justify-between px-6 py-3 bg-[#0d1726] border-b border-cyan-500/15 shrink-0 z-10 shadow-lg">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl border border-cyan-500 bg-cyan-500/10 flex items-center justify-center text-lg shadow-[0_0_15px_rgba(0,210,255,0.2)]">
+            <div className="w-9 h-9 rounded-xl border border-cyan-500 bg-cyan-500/10 flex items-center justify-center text-lg shadow-[0_0_15px_rgba(0,243,255,0.2)]">
               🤖
             </div>
             <div>
@@ -159,68 +116,27 @@ export default function AIMentorPage() {
 
           <div className="flex items-center gap-4">
             <div className="hidden md:flex gap-2">
-              <span className="text-[9px] border border-cyan-500/20 text-slate-400 px-2 py-0.5 rounded-full uppercase">Machine Learning</span>
-              <span className="text-[9px] border border-cyan-500/20 text-slate-400 px-2 py-0.5 rounded-full uppercase">Robotics</span>
+              <span className="text-[9px] border border-cyan-500/20 text-slate-400 px-2 py-0.5 rounded-full uppercase">Backend Secure</span>
+              <span className="text-[9px] border border-cyan-500/20 text-slate-400 px-2 py-0.5 rounded-full uppercase">Vercel Sync</span>
             </div>
             
-            <Button 
-              onClick={() => setShowKeyInput(!showKeyInput)} 
-              variant="outline" 
-              size="sm" 
-              className={`h-7 text-[9px] font-bold tracking-widest gap-1 border-cyan-500/20 ${apiKey ? "text-cyan-400" : "text-amber-500 animate-pulse"}`}
-            >
-              <Key className="w-3 h-3" />
-              {apiKey ? "KEY CONFIGURED" : "CONFIGURE API KEY"}
-            </Button>
+            <div className="flex items-center gap-2 text-[10px]">
+              <div className={`w-2 h-2 rounded-full ${
+                status === "online" ? "bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse" : 
+                status === "processing" ? "bg-amber-400 shadow-[0_0_10px_#fbbf24] animate-spin" :
+                "bg-rose-500 shadow-[0_0_10px_#f43f5e]"
+              }`} />
+              <span className={`font-bold uppercase tracking-wider ${
+                status === "online" ? "text-emerald-400" : 
+                status === "processing" ? "text-amber-400" : "text-rose-500"
+              }`}>{status}</span>
+            </div>
           </div>
         </header>
-
-        {/* Settings Banner for Inputting Key Directly */}
-        {showKeyInput && (
-          <div className="bg-[#111f35] border-b border-amber-500/30 p-4 flex flex-col md:flex-row gap-4 items-center justify-between shrink-0">
-            <div className="flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
-              <div>
-                <h4 className="text-xs font-bold text-white uppercase tracking-wider">Direct Browser API Mounting</h4>
-                <p className="text-[11px] text-slate-400 mt-1">
-                  Paste your Gemini API key below. It is stored **only in your local browser session** and is 100% invisible to Git & GitHub, preventing automated key scanning revokes!
-                </p>
-              </div>
-            </div>
-            <div className="flex w-full md:w-auto gap-2">
-              <input 
-                type="password" 
-                defaultValue={apiKey} 
-                placeholder="AIzaSy..." 
-                className="bg-black/40 border border-cyan-500/20 px-3 py-1.5 text-xs rounded-lg flex-1 md:w-64 outline-none focus:border-cyan-500 text-cyan-300 placeholder:text-slate-700"
-                onKeyDown={(e) => e.key === 'Enter' && saveApiKey(e.target.value)}
-                id="key-input-box"
-              />
-              <Button 
-                size="sm" 
-                className="bg-cyan-600 hover:bg-cyan-500 text-black font-bold text-xs tracking-wider h-8 px-4"
-                onClick={() => saveApiKey(document.getElementById("key-input-box")?.value || "")}
-              >
-                SAVE
-              </Button>
-            </div>
-          </div>
-        )}
 
         {/* Chat Content Canvas */}
         <div className="flex-1 overflow-y-auto p-6 flex flex-col space-y-6 relative custom-scrollbar">
           
-          {/* Persistent Warning banner if key is missing */}
-          {!apiKey && !showKeyInput && (
-            <div className="max-w-3xl mx-auto w-full bg-amber-950/20 border border-amber-500/30 text-amber-400 p-4 rounded-2xl flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <AlertTriangle className="w-5 h-5 shrink-0" />
-                <span className="text-xs font-semibold tracking-wide">Direct connection offline. Configure an API Key to activate NeuroBot.</span>
-              </div>
-              <Button onClick={() => setShowKeyInput(true)} size="sm" className="bg-amber-600 hover:bg-amber-500 text-black text-xs font-bold h-7">CONNECT NOW</Button>
-            </div>
-          )}
-
           {/* Splash Welcome Card when empty */}
           {messages.length === 0 && (
             <div className="max-w-3xl mx-auto w-full bg-[#111f35] border border-cyan-500/15 rounded-2xl p-6 shadow-xl mt-4">
@@ -228,7 +144,7 @@ export default function AIMentorPage() {
                 Hello! I'm NeuroBot 🤖
               </h2>
               <p className="text-xs text-slate-400 leading-relaxed mb-6">
-                Your expert, browser-integrated computational assistant for Artificial Intelligence, Machine Learning, and Autonomous Robotics. Try one of the matrix inputs below to get started:
+                Welcome! I am powered securely by your environment's core neural infrastructure. Send a query below or test one of the quick-start modules:
               </p>
               <div className="flex flex-wrap gap-2">
                 {SUGGESTION_CHIPS.map((chip, i) => (
@@ -309,7 +225,7 @@ export default function AIMentorPage() {
                   sendMessage()
                 }
               }}
-              placeholder="Query cognitive model (Press Enter to compute)..."
+              placeholder="Ask NeuroBot about code, AI, or robotics..."
               className="flex-1 bg-transparent text-slate-100 placeholder:text-slate-600 outline-none text-xs tracking-wide leading-relaxed font-mono resize-none min-h-[24px] max-h-[100px]"
               rows={1}
             />
@@ -322,7 +238,7 @@ export default function AIMentorPage() {
             </Button>
           </div>
           <div className="text-[9px] text-center text-slate-600 mt-2 uppercase tracking-[0.15em]">
-            Shift+Enter for carriage return · Direct End-to-End Neural Conduit Secure
+            SECURE ARCHITECTURE • RESTRICTED API ACCESS • MULTI-LAYER ENCRYPTION
           </div>
         </div>
 
