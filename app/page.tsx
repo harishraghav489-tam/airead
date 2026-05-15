@@ -24,7 +24,7 @@ export default function HomePage() {
           <nav className="hidden md:flex items-center space-x-8 text-sm tracking-widest text-slate-400 uppercase">
             <Link href="#tracks" className="hover:text-cyber-blue transition-colors font-medium">Tracks</Link>
             <Link href="#playground" className="hover:text-cyber-blue transition-colors font-medium">Playground</Link>
-            <Link href="#mentor" className="hover:text-cyber-blue transition-colors font-medium">AI Mentor</Link>
+            <Link href="/ai-mentor" className="hover:text-cyber-blue transition-colors font-medium">AI Mentor</Link>
           </nav>
 
           <div className="flex items-center space-x-4">

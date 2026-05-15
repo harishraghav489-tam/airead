@@ -16,7 +16,7 @@ export default function DashboardPage() {
   const [tasks, setTasks] = useState([
     { id: 1, label: "Interface with Cognitive Pipeline Core", xp: 150, done: false },
     { id: 2, label: "Initialize Neural Optimization Tests", xp: 200, done: false },
-    { id: 3, label: "Consult NeuroMentor on Python Basics", xp: 100, done: false }
+    { id: 3, label: "Query NeuroBot on Algorithmic Theory", xp: 100, done: false }
   ])
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function DashboardPage() {
           setTasks([
             { id: 1, label: `Analyze Foundations of ${lessonObj.title}`, xp: 150, done: false },
             { id: 2, label: `Construct a mini-concept for ${lessonObj.title}`, xp: 250, done: false },
-            { id: 3, label: `Query NeuroMentor on ${lessonObj.title}`, xp: 100, done: false }
+            { id: 3, label: `Query NeuroBot on ${lessonObj.title}`, xp: 100, done: false }
           ])
         }
       }
