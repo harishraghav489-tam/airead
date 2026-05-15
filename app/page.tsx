@@ -84,12 +84,6 @@ export default function HomePage() {
                 <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
-            <Link href="/simulator" className="w-full sm:w-auto">
-              <Button size="lg" variant="outline" className="w-full h-14 text-base border-white/20 font-semibold text-white hover:border-cyber-purple">
-                <Radio className="h-5 w-5 mr-2 text-cyber-purple" />
-                Run Sim Lab
-              </Button>
-            </Link>
           </motion.div>
 
           {/* Tech Feature Display */}
