@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accessibility / Launch - airead</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; margin:0 }
+    .overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.6); }
+    .card { background:white; padding:24px; border-radius:8px; max-width:720px; width:90%; box-shadow:0 10px 30px rgba(0,0,0,0.2) }
+    button { margin:8px; padding:10px 16px; border:0; border-radius:6px; cursor:pointer }
+    .primary { background:#0366d6; color:white }
+    .secondary { background:#e1e4e8 }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="consent">
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="heading">
+      <h1 id="heading">Open project: airead</h1>
+      <p>This repository contains source code for a web application. Before opening the project documentation or running anything locally, please confirm you understand and accept the usage instructions and any accessibility/privacy notes.</p>
+      <p><strong>What will happen:</strong> After you click Continue you will be taken to the repository README with instructions to run the project locally. If the project is a pure static site it will be visible from the Pages preview (once merged).</p>
+      <div>
+        <button class="primary" id="continue">Continue</button>
+        <button class="secondary" id="cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <main style="padding:24px;">
+    <h2>Repository: airead</h2>
+    <p>This is a lightweight launcher page added by an automated PR to provide an accessibility/consent prompt before opening the project documentation.</p>
+    <p>Use the Continue button to open the README with run instructions.</p>
+  </main>
+  <script>
+    const owner = 'harishraghav489-tam';
+    const repo = 'airead';
+    document.getElementById('continue').addEventListener('click', ()=>{
+      // Open README in a new tab on the main branch
+      const url = `https://github.com/${owner}/${repo}/blob/main/README.md`;
+      window.open(url,'_blank');
+    });
+    document.getElementById('cancel').addEventListener('click', ()=>{
+      document.getElementById('consent').style.display='none';
+    });
+  </script>
+</body>
+</html>
